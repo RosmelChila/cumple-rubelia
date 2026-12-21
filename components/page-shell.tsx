@@ -108,11 +108,11 @@ export function PageShell({
                   href={next.href}
                   transitionTypes={[transitionTo(i, i + 1)]}
                   onClick={() => { sfx.unlock(); sfx.whoosh(); sessionStorage.removeItem("noauto"); }}
-                  className="btn btn-primary relative overflow-hidden"
+                  className="btn btn-primary btn-count"
+                  style={{ animationDuration: `${autoDelay}ms` }}
                 >
-                  <span className="countdown absolute inset-0 bg-white/25" style={{ animationDuration: `${autoDelay}ms` }} />
-                  <span className="relative">{next.label}</span>
-                  <ArrowRight size={18} className="relative" />
+                  <span>{next.label}</span>
+                  <ArrowRight size={18} />
                 </Link>
               ) : (
                 <span className="btn btn-glass !cursor-default opacity-70">

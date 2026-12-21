@@ -26,13 +26,13 @@ body { background: #fff0f6; color: #3b0a22; overflow: hidden; }
 @media (hover: hover) { .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
 
 .aurora { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); will-change: transform; }
-.tone-light .aurora { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); will-change: transform; }
-.tone-dark .aurora { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); will-change: transform; }
+.tone-light .aurora { opacity: .9; }
+.tone-dark .aurora { opacity: .55; }
 @keyframes drift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(14vw, 10vh) scale(1.2); } }
 @keyframes drift2 { 0%, 100% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(-14vw, 8vh) scale(.9); } }
 @keyframes drift3 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(10vw, -12vh) scale(1.2); } }
 
-.tone-dark 
+
 /* ===== Botones ===== */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; font-weight: 600; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
 .btn:active { transform: scale(.96); }
@@ -208,3 +208,12 @@ body { background: #fff0f6; color: #3b0a22; overflow: hidden; }
 /* tamaños que se adaptan a la altura de la pantalla (para que todo quepa sin scroll) */
 .t-xl { font-size: clamp(1.7rem, min(10.5vw, 6vh), 4.5rem); }
 .t-hero { font-size: clamp(3rem, min(21vw, 10vh), 8rem); }
+
+/* relleno de progreso del botón "siguiente": es parte del fondo, así el borde redondo lo recorta sin cuadros */
+.btn-count {
+  background:
+    linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .3)) no-repeat left center / 0% 100%,
+    linear-gradient(135deg, #ff5fa2, #ff2d7a);
+  animation: bgfill linear forwards;
+}
+@keyframes bgfill { to { background-size: 100% 100%, 100% 100%; } }

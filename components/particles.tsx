@@ -3,7 +3,6 @@
 import { useId, useMemo } from "react";
 import { Particles, ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import { loadEmojiShape } from "@tsparticles/shape-emoji";
 import type { Engine, ISourceOptions } from "@tsparticles/engine";
 
 export function ParticlesRoot({ children }: { children: React.ReactNode }) {
@@ -11,7 +10,6 @@ export function ParticlesRoot({ children }: { children: React.ReactNode }) {
     <ParticlesProvider
       init={async (engine: Engine) => {
         await loadSlim(engine);
-        await loadEmojiShape(engine);
       }}
     >
       {children}
@@ -58,8 +56,9 @@ function options(v: Variant, dark: boolean): ISourceOptions {
     ...base,
     particles: {
       number: { value: 8, density: { enable: true } },
-      shape: { type: "emoji", options: { emoji: { value: ["💗", "💖", "🌸", "✨"] } } },
-      size: { value: { min: 10, max: 20 } },
+      color: { value: ["#ff3d8b", "#ff7eb6", "#ffb3d1", "#ffffff"] },
+      shape: { type: "star", options: { star: { sides: 5 } } },
+      size: { value: { min: 4, max: 9 } },
       opacity: { value: { min: 0.35, max: 0.8 } },
       move: { enable: true, speed: { min: 0.5, max: 1.2 }, direction: "top", outModes: { default: "out" } },
     },

@@ -29,9 +29,8 @@ export function FxProvider({ children }: { children: ReactNode }) {
         };
         side();
         c({ particleCount: Math.round(n * 0.6), spread: 110, startVelocity: 48, origin: { y: 0.6 }, colors: COLORS });
-        const heart = c.shapeFromText({ text: "💗", scalar: 3 });
-        const star = c.shapeFromText({ text: "⭐", scalar: 3 });
-        c({ particleCount: 8, spread: 120, startVelocity: 40, origin: { y: 0.6 }, shapes: [heart, star], scalar: 3 });
+        const heart = c.shapeFromPath({ path: "M167 72c19-38 37-56 75-56 42 0 76 33 76 75 0 76-76 151-151 227C91 242 16 167 16 91c0-42 33-75 75-75 38 0 57 18 76 56z" });
+        c({ particleCount: 10, spread: 120, startVelocity: 40, origin: { y: 0.6 }, shapes: [heart, "star"], colors: COLORS, scalar: 1.6 });
       } else {
         c({ particleCount: Math.round(n * 0.6), spread: 75, origin: { y: 0.7 }, colors: COLORS, scalar: 0.9, disableForReducedMotion: true });
       }

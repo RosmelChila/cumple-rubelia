@@ -10,7 +10,8 @@ export function TapHearts() {
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("a,button,input,canvas,iframe")) return;
-      const n = 4;
+      if (box.current && box.current.childElementCount > 14) return;
+      const n = 3;
       for (let k = 0; k < n; k++) {
         const el = document.createElement("span");
         el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];

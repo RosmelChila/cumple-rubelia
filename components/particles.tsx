@@ -25,15 +25,15 @@ function options(v: Variant, dark: boolean): ISourceOptions {
   const base = {
     fullScreen: { enable: false },
     background: { color: "transparent" },
-    fpsLimit: 60,
-    detectRetina: true,
+    fpsLimit: 30,
+    detectRetina: false,
   };
   const colors = dark ? ["#ffffff", "#ffc2dc", "#ff7eb6"] : ["#ffffff", "#ff9ec7", "#ff5fa2"];
   if (v === "dots")
     return {
       ...base,
       particles: {
-        number: { value: 70, density: { enable: true } },
+        number: { value: 28, density: { enable: true } },
         color: { value: colors },
         shape: { type: "circle" },
         size: { value: { min: 0.8, max: 2.8 } },
@@ -45,7 +45,7 @@ function options(v: Variant, dark: boolean): ISourceOptions {
     return {
       ...base,
       particles: {
-        number: { value: 26, density: { enable: true } },
+        number: { value: 10, density: { enable: true } },
         color: { value: colors },
         shape: { type: "circle" },
         size: { value: { min: 5, max: 18 } },
@@ -57,7 +57,7 @@ function options(v: Variant, dark: boolean): ISourceOptions {
   return {
     ...base,
     particles: {
-      number: { value: 18, density: { enable: true } },
+      number: { value: 8, density: { enable: true } },
       shape: { type: "emoji", options: { emoji: { value: ["💗", "💖", "🌸", "✨"] } } },
       size: { value: { min: 10, max: 20 } },
       opacity: { value: { min: 0.35, max: 0.8 } },

@@ -48,7 +48,7 @@ export default function Regalo() {
   return (
     <PageShell palette={["#ff9ec7", "#ffc9de", "#ffd9b0"]} particles="bubbles" ready={open} hint="Abre el regalo" autoDelay={6000}>
       {!started && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#fff0f6]/70 px-5 backdrop-blur-xl">
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#fff0f6]/90 px-5">
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -126,7 +126,7 @@ export default function Regalo() {
           aria-label="Abrir regalo"
           className={`absolute inset-0 cursor-pointer ${taps > 0 && !open ? "shake" : ""} ${!taps ? "float" : ""}`}
         >
-          <GiftBox open={open} className="h-full w-full drop-shadow-[0_24px_30px_rgba(255,45,122,.35)]" />
+          <GiftBox open={open} className="h-full w-full" />
         </button>
       </div>
 

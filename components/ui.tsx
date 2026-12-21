@@ -9,8 +9,8 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}
@@ -61,9 +61,9 @@ export function Ticker({ phrases, every = 3200, className = "" }: { phrases: str
         <motion.p
           key={i}
           className="absolute inset-0 flex items-center justify-center px-2 text-[clamp(.95rem,2.4vh,1.15rem)] font-medium leading-snug"
-          initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.5 }}
         >
           {phrases[i]}

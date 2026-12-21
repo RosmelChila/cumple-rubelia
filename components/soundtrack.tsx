@@ -23,7 +23,7 @@ export function Soundtrack() {
   return (
     <div
       ref={ref}
-      className="fixed left-4 top-4 z-40 h-[58px] w-[104px] overflow-hidden rounded-xl border border-white/60 bg-white/40 shadow-xl backdrop-blur-xl [&_iframe]:h-full [&_iframe]:w-full"
+      className="fixed left-4 top-4 z-40 h-[58px] w-[104px] overflow-hidden rounded-xl border border-white/60 bg-white/60 shadow-xl [&_iframe]:h-full [&_iframe]:w-full"
     />
   );
 }

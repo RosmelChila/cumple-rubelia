@@ -138,7 +138,7 @@ export function BalloonSvg({ color, className = "" }: { color: string; className
           <stop offset="1" stopColor={color} stopOpacity=".78" />
         </radialGradient>
       </defs>
-      <path d="M32 3 C55 3 62 28 57 48 C52 67 40 78 32 80 C24 78 12 67 7 48 C2 28 9 3 32 3Z" fill={`url(#bl-${color.slice(1)})`} style={{ filter: `drop-shadow(0 8px 14px ${color}66)` }} />
+      <path d="M32 3 C55 3 62 28 57 48 C52 67 40 78 32 80 C24 78 12 67 7 48 C2 28 9 3 32 3Z" fill={`url(#bl-${color.slice(1)})`} />
       <ellipse cx="21" cy="24" rx="6" ry="11" fill="#fff" opacity=".45" transform="rotate(18 21 24)" />
       <path d="M32 80 L27 88 L37 88Z" fill={color} />
       <path d="M32 88 C26 98 38 106 32 118" stroke="#3b0a22" strokeOpacity=".35" strokeWidth="1.2" strokeLinecap="round" />

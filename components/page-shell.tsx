@@ -66,10 +66,9 @@ export function PageShell({
       >
         {/* fondo: manchas de color + partículas + grano */}
         <div aria-hidden className="absolute inset-0 z-0 overflow-hidden">
-          <div className="aurora" style={{ width: "70vmax", height: "70vmax", left: "-22vmax", top: "-28vmax", background: palette[0], animation: "drift1 24s ease-in-out infinite" }} />
-          <div className="aurora" style={{ width: "62vmax", height: "62vmax", right: "-22vmax", top: "8vmax", background: palette[1], animation: "drift2 28s ease-in-out infinite" }} />
-          <div className="aurora" style={{ width: "58vmax", height: "58vmax", left: "4vmax", bottom: "-30vmax", background: palette[2], animation: "drift3 26s ease-in-out infinite" }} />
-          <div className="grain absolute inset-0" />
+          <div className="aurora" style={{ width: "80vmax", height: "70vmax", left: "-22vmax", top: "-28vmax", ["--c" as string]: palette[0], animation: "drift1 24s ease-in-out infinite" }} />
+          <div className="aurora" style={{ width: "70vmax", height: "62vmax", right: "-22vmax", top: "8vmax", ["--c" as string]: palette[1], animation: "drift2 28s ease-in-out infinite" }} />
+          <div className="aurora" style={{ width: "66vmax", height: "58vmax", left: "4vmax", bottom: "-30vmax", ["--c" as string]: palette[2], animation: "drift3 26s ease-in-out infinite" }} />
         </div>
         <Sparkles variant={particles} dark={dark} />
         {overlay}

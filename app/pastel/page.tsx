@@ -93,7 +93,7 @@ export default function Pastel() {
       </div>
 
       <div className="relative z-10 flex w-full justify-center">
-        <CakeSvg lit={candles} smoke={smoke} glow={singing || !allOut} onBlow={blow} className="h-[32vh] w-auto drop-shadow-[0_30px_50px_rgba(255,45,122,.35)]" />
+        <CakeSvg lit={candles} smoke={smoke} glow={singing || !allOut} onBlow={blow} className="h-[32vh] w-auto" />
       </div>
     </PageShell>
   );

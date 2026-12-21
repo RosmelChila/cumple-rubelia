@@ -27,14 +27,14 @@ export default function Deseos() {
   );
 
   useEffect(() => {
-    const t = setTimeout(() => { sfx.fanfare(); confetti(120); }, 500);
+    const t = setTimeout(() => { sfx.fanfare(); confetti(100); }, 500);
     return () => clearTimeout(t);
   }, [confetti]);
 
   useEffect(() => {
     const cv = canvas.current!;
     const ctx = cv.getContext("2d")!;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0, h = 0;
     const resize = () => {
       w = cv.clientWidth; h = cv.clientHeight;
@@ -51,7 +51,11 @@ export default function Deseos() {
     };
 
     let raf = 0;
-    const frame = () => {
+    let last = 0;
+    const frame = (t = 0) => {
+      raf = requestAnimationFrame(frame);
+      if (t - last < 33) return;
+      last = t;
       ctx.globalCompositeOperation = "destination-out";
       ctx.fillStyle = "rgba(0,0,0,0.16)";
       ctx.fillRect(0, 0, w, h);
@@ -64,8 +68,8 @@ export default function Deseos() {
         if (r.y <= r.ty) {
           rockets.splice(i, 1);
           sfx.boom();
-          const n = 80;
-          for (let k = 0; k < n; k++) {
+          const n = 36;
+          for (let k = 0; k < n && sparks.length < 260; k++) {
             const a = (k / n) * Math.PI * 2;
             const sp = 1.5 + Math.random() * 3.6;
             sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, hue: r.hue + Math.random() * 40 - 20 });
@@ -74,17 +78,16 @@ export default function Deseos() {
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.vy += 0.035; s.vx *= 0.985; s.life -= 0.011;
+        s.x += s.vx; s.y += s.vy; s.vy += 0.035; s.vx *= 0.985; s.life -= 0.016;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.fillStyle = `hsl(${s.hue} 100% 65% / ${s.life})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalCompositeOperation = "source-over";
-      raf = requestAnimationFrame(frame);
     };
     frame();
 
-    const auto = setInterval(() => launch.current(), 1600);
+    const auto = setInterval(() => launch.current(), 2000);
     const first = setTimeout(() => launch.current(), 400);
     return () => {
       cancelAnimationFrame(raf);
@@ -104,8 +107,8 @@ export default function Deseos() {
     <motion.span
       key={i}
       className="inline-block"
-      initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ delay: base + i * step, duration: 0.6 }}
     >
       {w}&nbsp;
@@ -128,7 +131,7 @@ export default function Deseos() {
       <Eyebrow n="06">Final</Eyebrow>
       <div className="glass rounded-[2rem] px-5 py-[clamp(.9rem,3vh,2rem)]">
         <h2 className="font-display t-xl font-extrabold leading-[1] tracking-tight">
-          <span className="text-white drop-shadow-[0_4px_24px_rgba(255,61,139,.6)]">
+          <span className="text-white">
             {TITLE.map((w, i) => word(w, i, 0.4, 0.28))}
           </span>
         </h2>

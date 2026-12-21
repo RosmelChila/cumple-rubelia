@@ -21,19 +21,19 @@ export function FxProvider({ children }: { children: ReactNode }) {
     import("canvas-confetti").then(({ default: c }) => {
       if (n >= 120) {
         // cañones laterales durante casi 1 segundo + explosión central
-        const end = Date.now() + 900;
+        const end = Date.now() + 600;
         const side = () => {
-          c({ particleCount: 6, angle: 60, spread: 60, origin: { x: 0, y: 0.75 }, colors: COLORS });
-          c({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1, y: 0.75 }, colors: COLORS });
+          c({ particleCount: 3, angle: 60, spread: 60, origin: { x: 0, y: 0.75 }, colors: COLORS });
+          c({ particleCount: 3, angle: 120, spread: 60, origin: { x: 1, y: 0.75 }, colors: COLORS });
           if (Date.now() < end) requestAnimationFrame(side);
         };
         side();
-        c({ particleCount: n, spread: 110, startVelocity: 48, origin: { y: 0.6 }, colors: COLORS });
+        c({ particleCount: Math.round(n * 0.6), spread: 110, startVelocity: 48, origin: { y: 0.6 }, colors: COLORS });
         const heart = c.shapeFromText({ text: "💗", scalar: 3 });
         const star = c.shapeFromText({ text: "⭐", scalar: 3 });
-        c({ particleCount: 14, spread: 120, startVelocity: 40, origin: { y: 0.6 }, shapes: [heart, star], scalar: 3 });
+        c({ particleCount: 8, spread: 120, startVelocity: 40, origin: { y: 0.6 }, shapes: [heart, star], scalar: 3 });
       } else {
-        c({ particleCount: n, spread: 75, origin: { y: 0.7 }, colors: COLORS, scalar: 0.9 });
+        c({ particleCount: Math.round(n * 0.6), spread: 75, origin: { y: 0.7 }, colors: COLORS, scalar: 0.9, disableForReducedMotion: true });
       }
     });
   }, []);

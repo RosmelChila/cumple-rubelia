@@ -27,16 +27,16 @@ export default function Carta() {
   return (
     <PageShell palette={["#ffa6cf", "#ffd0dd", "#ffe0c2"]} particles="hearts" ready={open} hint="Abre la carta" autoDelay={9000}>
       <Reveal><Eyebrow n="05">Carta</Eyebrow></Reveal>
-      <SplitTitle text={open ? "Para ti" : "Llegó una carta"} className="text-5xl sm:text-6xl" />
+      <SplitTitle text={open ? "Para ti" : "Llegó una carta"} className="t-xl" />
 
-      <button onClick={openIt} aria-label="Abrir carta" className={`relative mt-40 h-44 w-72 ${open ? "env-open" : "float"}`}>
+      <button onClick={openIt} aria-label="Abrir carta" className={`relative mt-[12vh] h-[22vh] aspect-[288/176] ${open ? "env-open" : "float"}`}>
         {/* sobre trasero */}
         <span className="absolute inset-0 rounded-2xl bg-[#ff9ec7] shadow-[0_24px_40px_rgba(255,45,122,.3)]" />
         {/* carta */}
-        <span className="letter absolute inset-x-4 bottom-3 top-2 z-10 flex flex-col justify-start rounded-xl bg-[#fffdf9] p-4 text-left shadow-md" style={{ height: open ? 230 : undefined }}>
-          <span className="font-display text-lg font-extrabold text-[#ff3d8b]">Querida Rubelia,</span>
+        <span className="letter absolute inset-x-4 bottom-3 top-2 z-10 flex flex-col justify-start rounded-xl bg-[#fffdf9] p-4 text-left shadow-md" style={{ height: open ? "135%" : undefined }}>
+          <span className="font-display text-[clamp(.85rem,2.2vh,1.1rem)] font-extrabold text-[#ff3d8b]">Querida Rubelia,</span>
           {open && (
-            <span className="mt-1 text-[13px] leading-snug text-[#3b0a22]/80">
+            <span className="mt-1 text-[clamp(.62rem,1.6vh,.85rem)] leading-snug text-[#3b0a22]/80">
               Quise que hoy tuvieras un detalle. Que este año te sorprenda con cosas lindas y que nunca te falten motivos para sonreír.
             </span>
           )}
@@ -52,7 +52,6 @@ export default function Carta() {
         </svg>
         {!open && <HeartIcon className="absolute left-1/2 top-[88px] z-40 h-8 w-8 -translate-x-1/2" color="#fff" />}
       </button>
-      <div className={open ? "h-56" : "h-4"} aria-hidden />
     </PageShell>
   );
 }

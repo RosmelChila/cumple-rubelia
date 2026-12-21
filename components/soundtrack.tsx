@@ -13,7 +13,7 @@ export function Soundtrack() {
   useEffect(() => { soundtrack.play(path); }, [path]);
 
   useEffect(() => {
-    if (ref.current) soundtrack.attach(ref.current);
+    if (ref.current) { soundtrack.attach(ref.current); soundtrack.boot(); }
     // el primer toque en cualquier parte activa la música
     const go = () => soundtrack.start();
     window.addEventListener("pointerdown", go, { once: true });
@@ -23,7 +23,7 @@ export function Soundtrack() {
   return (
     <div
       ref={ref}
-      className="fixed left-4 top-5 z-40 h-[68px] w-[120px] overflow-hidden rounded-xl border border-white/60 bg-white/40 shadow-xl backdrop-blur-xl [&_iframe]:h-full [&_iframe]:w-full"
+      className="fixed left-4 top-4 z-40 h-[58px] w-[104px] overflow-hidden rounded-xl border border-white/60 bg-white/40 shadow-xl backdrop-blur-xl [&_iframe]:h-full [&_iframe]:w-full"
     />
   );
 }

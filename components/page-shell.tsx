@@ -62,7 +62,7 @@ export function PageShell({
   return (
     <ViewTransition enter={map} exit={map} default="none">
       <main
-        className={`tone-${tone} ink relative min-h-screen w-full overflow-hidden ${dark ? "bg-[#2a0518]" : "bg-[#fff0f6]"}`}
+        className={`tone-${tone} ink relative h-dvh w-full overflow-hidden ${dark ? "bg-[#2a0518]" : "bg-[#fff0f6]"}`}
       >
         {/* fondo: manchas de color + partículas + grano */}
         <div aria-hidden className="absolute inset-0 z-0 overflow-hidden">
@@ -87,11 +87,11 @@ export function PageShell({
         </div>
 
         <div
-          className={`relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col items-center gap-6 px-5 pb-8 pt-24 text-center ${
+          className={`relative z-10 mx-auto flex h-dvh max-w-3xl flex-col items-center gap-3 px-5 pb-4 pt-[4.75rem] text-center ${
             passThrough ? "pointer-events-none" : ""
           }`}
         >
-          <div className="flex w-full flex-1 flex-col items-center justify-center gap-5">{children}</div>
+          <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[clamp(.5rem,1.8vh,1.25rem)]">{children}</div>
           <div className="pointer-events-auto flex w-full items-center justify-between gap-3">
             {prev ? (
               <Link

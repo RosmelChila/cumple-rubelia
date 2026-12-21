@@ -31,7 +31,7 @@ export default function Globos() {
     sfx.unlock();
     setPopped([...poppedRef.current]);
     setLast(i);
-    const b: Burst = { id: bid++, x: X[i], y: Y[i] + 40, color: COLORS[i] };
+    const b: Burst = { id: bid++, x: X[i], y: Y[i] / 3.3 + 12, color: COLORS[i] };
     setBursts((x) => [...x, b]);
     setTimeout(() => setBursts((x) => x.filter((y) => y.id !== b.id)), 700);
     if (poppedRef.current.every(Boolean)) setTimeout(() => confetti(160), 350);
@@ -57,18 +57,18 @@ export default function Globos() {
   return (
     <PageShell palette={["#ffa6cf", "#f0b8ff", "#ffd0dd"]} particles="bubbles" ready={done} hint="Revienta los globos" autoDelay={4500}>
       <Reveal><Eyebrow n="03">Globos</Eyebrow></Reveal>
-      <SplitTitle text="Cada globo guarda una letra" className="text-4xl sm:text-6xl" />
+      <SplitTitle text="Cada globo guarda una letra" className="t-xl" />
       <Reveal delay={0.2}><p className="soft text-sm">Revéntalos, o espera y se revientan solos</p></Reveal>
 
-      <div className="relative h-[330px] w-full max-w-md">
+      <div className="relative h-[34vh] w-full max-w-md">
         {WORD.map((l, i) =>
           popped[i] ? null : (
             <button
               key={i}
               onClick={() => pop(i)}
               aria-label="Globo"
-              className="balloon-in absolute w-14"
-              style={{ left: `${X[i]}%`, top: Y[i], marginLeft: -28, animationDelay: `${i * 0.12}s` }}
+              className="balloon-in absolute w-[clamp(2.4rem,8.5vh,3.5rem)]"
+              style={{ left: `${X[i]}%`, top: `${Y[i] / 3.3}%`, marginLeft: -22, animationDelay: `${i * 0.12}s` }}
             >
               <div className="bob" style={{ animationDuration: `${2.6 + (i % 3) * 0.7}s`, animationDelay: `${i * 0.3}s` }}>
                 <BalloonSvg color={COLORS[i]} className="h-auto w-full" />
@@ -77,7 +77,7 @@ export default function Globos() {
           )
         )}
         {bursts.map((b) => (
-          <div key={b.id} className="pointer-events-none absolute" style={{ left: `${b.x}%`, top: b.y }}>
+          <div key={b.id} className="pointer-events-none absolute" style={{ left: `${b.x}%`, top: `${b.y}%` }}>
             {Array.from({ length: 10 }, (_, k) => (
               <span key={k} className="spark absolute h-2.5 w-2.5 rounded-full" style={{ background: b.color, ["--a" as string]: `${k * 36}deg` }} />
             ))}
@@ -103,9 +103,9 @@ export default function Globos() {
         </AnimatePresence>
       </div>
 
-      <div className={`glass flex gap-1 rounded-3xl px-5 py-3 ${done ? "word-glow" : ""}`}>
+      <div className={`glass flex gap-1 rounded-3xl px-4 py-2 ${done ? "word-glow" : ""}`}>
         {WORD.map((l, i) => (
-          <span key={i} className="flex h-14 w-9 items-center justify-center font-display text-5xl font-extrabold" style={{ color: COLORS[i] }}>
+          <span key={i} className="flex h-[7vh] w-[clamp(1.6rem,9vw,2.25rem)] items-center justify-center font-display text-[clamp(1.6rem,5.5vh,3rem)] font-extrabold" style={{ color: COLORS[i] }}>
             {popped[i] ? <span className="letter-in">{l}</span> : <span className="opacity-25">·</span>}
           </span>
         ))}

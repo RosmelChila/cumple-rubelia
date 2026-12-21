@@ -126,17 +126,17 @@ export default function Deseos() {
       }
     >
       <Eyebrow n="06">Final</Eyebrow>
-      <div className="glass rounded-[2rem] px-6 py-8">
-        <h2 className="font-display text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl">
+      <div className="glass rounded-[2rem] px-5 py-[clamp(.9rem,3vh,2rem)]">
+        <h2 className="font-display t-xl font-extrabold leading-[1] tracking-tight">
           <span className="text-white drop-shadow-[0_4px_24px_rgba(255,61,139,.6)]">
             {TITLE.map((w, i) => word(w, i, 0.4, 0.28))}
           </span>
         </h2>
-        <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-white/90 sm:text-xl">
+        <p className="mx-auto mt-[1.5vh] max-w-md text-[clamp(.9rem,2.3vh,1.15rem)] leading-snug text-white/90">
           {BODY.map((w, i) => word(w, i, 1.5, 0.12))}
         </p>
         <motion.p
-          className="mt-5 inline-flex items-center gap-2 font-display text-3xl font-extrabold text-[#ffb3d1]"
+          className="mt-[1.5vh] inline-flex items-center gap-2 font-display text-[clamp(1.3rem,3.6vh,1.9rem)] font-extrabold text-[#ffb3d1]"
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.5 + BODY.length * 0.12 + 0.3, type: "spring", stiffness: 160, damping: 12 }}
@@ -144,7 +144,7 @@ export default function Deseos() {
           {CLOSE} <HeartIcon className="h-7 w-7" />
         </motion.p>
         <motion.div
-          className="mt-6 border-t border-white/15 pt-4"
+          className="mt-[2vh] border-t border-white/15 pt-[1.5vh]"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 + BODY.length * 0.12 + 1.2, duration: 0.9 }}
@@ -154,7 +154,7 @@ export default function Deseos() {
         </motion.div>
       </div>
 
-      <p className="pointer-events-none text-sm text-white/50">Toca el cielo para lanzar fuegos artificiales</p>
+      <p className="pointer-events-none text-sm text-white/50 [@media(max-height:720px)]:hidden">Toca el cielo para lanzar fuegos artificiales</p>
       <a
         href={`https://wa.me/51917066953?text=${waText}`}
         target="_blank"

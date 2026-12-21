@@ -67,7 +67,7 @@ export default function Pastel() {
       }
     >
       <Reveal><Eyebrow n="02">Pastel</Eyebrow></Reveal>
-      <SplitTitle text={allOut ? "Deseo concedido" : singing ? "Cumpleaños feliz" : "Pide un deseo"} className="text-5xl sm:text-7xl" />
+      <SplitTitle text={allOut ? "Deseo concedido" : singing ? "Cumpleaños feliz" : "Pide un deseo"} className="t-xl" />
       <Reveal delay={0.2}>
         {allOut ? (
           <p className="soft inline-flex items-center gap-2 text-lg"><Sparkles size={16} /> Se prendieron las luces</p>
@@ -79,7 +79,7 @@ export default function Pastel() {
         )}
       </Reveal>
 
-      <div className="h-12 text-center">
+      <div className="h-10 text-center">
         {wish ? (
           <p key={wish} className="msg-in font-display text-2xl font-extrabold text-[#ffb3d1]">{wish}</p>
         ) : (
@@ -92,8 +92,8 @@ export default function Pastel() {
         )}
       </div>
 
-      <div className="relative z-10 mt-2 w-full max-w-sm">
-        <CakeSvg lit={candles} smoke={smoke} glow={singing || !allOut} onBlow={blow} className="w-full drop-shadow-[0_30px_50px_rgba(255,45,122,.35)]" />
+      <div className="relative z-10 flex w-full justify-center">
+        <CakeSvg lit={candles} smoke={smoke} glow={singing || !allOut} onBlow={blow} className="h-[32vh] w-auto drop-shadow-[0_30px_50px_rgba(255,45,122,.35)]" />
       </div>
     </PageShell>
   );

@@ -77,11 +77,11 @@ export default function Mensajes() {
   return (
     <PageShell palette={["#ffb3cf", "#ffd0e0", "#f2b8ff"]} particles="hearts" ready={done && !draft} hint="Escribiendo…" autoDelay={9000}>
       <Reveal><Eyebrow n="04">Mensajes</Eyebrow></Reveal>
-      <SplitTitle text="Te escribí algo" className="text-5xl sm:text-6xl" />
+      <SplitTitle text="Te escribí algo" className="t-xl" />
 
       <Reveal delay={0.2} className="relative mt-2 w-full max-w-sm">
         <div className="glass relative overflow-hidden rounded-[2rem]">
-          <div className="flex items-center gap-3 border-b border-[#ff3d8b]/15 bg-white/50 px-4 py-3 text-left">
+          <div className="flex items-center gap-3 border-b border-[#ff3d8b]/15 bg-white/50 px-4 py-2 text-left">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#ff9ac6] to-[#ff3d8b]">
               <HeartIcon className="h-5 w-5" color="#fff" />
             </span>
@@ -91,7 +91,7 @@ export default function Mensajes() {
             </div>
           </div>
 
-          <div ref={box} className="flex h-[340px] flex-col gap-2 overflow-y-auto p-3">
+          <div ref={box} className="flex h-[29vh] flex-col gap-2 overflow-y-auto p-3">
             {MSGS.slice(0, shown).map((m, i) => (
               <div key={i} className="msg-in max-w-[85%] self-end rounded-2xl rounded-br-md bg-gradient-to-br from-[#ff7eb6] to-[#ff2d7a] px-3.5 py-2 text-left text-[15px] font-medium text-white shadow-[0_8px_20px_rgba(255,45,122,.25)]">
                 {m}

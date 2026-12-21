@@ -18,6 +18,7 @@ declare global {
 const VOLUME = 75;
 let player: YTPlayer | null = null;
 let started = false;
+let booted = false;
 let muted = false;
 let host: HTMLElement | null = null;
 let want = "/";
@@ -49,12 +50,18 @@ function load() {
   player.playVideo();
 }
 
+// silenciado hasta el primer toque del usuario, o si él lo silencia
+function sync() {
+  if (!player) return;
+  if (!started || muted) player.mute();
+  else { player.unMute(); player.setVolume(VOLUME); player.playVideo(); }
+}
+
 // cambia a la canción de la escena con un fundido
 function switchScene() {
   if (!player || playing === want) return;
   playing = want;
   tryIdx = 0;
-  if (!started) return;
   fade(0, 250, () => { load(); fade(VOLUME, 700); });
 }
 
@@ -63,33 +70,32 @@ export const soundtrack = {
   attach(el: HTMLElement) { host = el; },
   setMuted(m: boolean) {
     muted = m;
-    if (!player) return;
-    if (m) player.mute();
-    else player.unMute();
+    sync();
   },
   play(path: string) {
     want = path;
     switchScene();
   },
-  // Debe llamarse dentro de un toque del usuario (los navegadores bloquean el audio automático).
-  start() {
-    if (started || !host) return;
-    started = true;
+  // Carga el reproductor al abrir la página: arranca en silencio (eso sí lo permiten los navegadores).
+  boot() {
+    if (booted || !host) return;
+    booted = true;
     const create = () => {
       const mount = document.createElement("div");
       host!.appendChild(mount);
       new window.YT!.Player(mount, {
         width: "100%",
         height: "100%",
-        playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        playerVars: { autoplay: 1, mute: 1, controls: 1, playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
           onReady: (e: { target: YTPlayer }) => {
             player = e.target;
+            player.mute();
             player.setVolume(VOLUME);
-            if (muted) player.mute();
             playing = want;
             tryIdx = 0;
             load();
+            sync();
           },
           // si el video no se puede reproducir, prueba la siguiente opción de la escena
           onError: () => { tryIdx++; load(); },
@@ -103,5 +109,12 @@ export const soundtrack = {
     const s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(s);
+  },
+  // Con el primer toque del usuario se quita el silencio (los navegadores no dejan sonar antes).
+  start() {
+    if (started) return;
+    started = true;
+    this.boot();
+    sync();
   },
 };

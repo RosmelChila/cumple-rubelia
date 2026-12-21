@@ -56,11 +56,11 @@ export function Ticker({ phrases, every = 3200, className = "" }: { phrases: str
     return () => clearInterval(t);
   }, [phrases.length, every]);
   return (
-    <div className={`relative h-14 w-full max-w-sm ${className}`} aria-live="polite">
+    <div className={`relative h-[clamp(2.2rem,6vh,3.5rem)] w-full max-w-sm ${className}`} aria-live="polite">
       <AnimatePresence mode="wait">
         <motion.p
           key={i}
-          className="absolute inset-0 flex items-center justify-center px-2 text-lg font-medium leading-snug"
+          className="absolute inset-0 flex items-center justify-center px-2 text-[clamp(.95rem,2.4vh,1.15rem)] font-medium leading-snug"
           initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}

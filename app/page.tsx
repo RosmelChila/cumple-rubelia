@@ -72,11 +72,11 @@ export default function Regalo() {
       </Reveal>
 
       {!open ? (
-        <SplitTitle text={hint} className="text-5xl sm:text-6xl" />
+        <SplitTitle text={hint} className="t-xl" />
       ) : (
         <div className="flex flex-col items-center gap-1">
           <Reveal><p className="soft text-lg font-semibold">¡Feliz cumpleaños!</p></Reveal>
-          <h1 className="flex font-display text-7xl font-extrabold tracking-tight sm:text-9xl" aria-label="Rubelia">
+          <h1 className="flex font-display t-hero font-extrabold tracking-tight" aria-label="Rubelia">
             {NAME.map((l, i) => (
               <motion.span
                 key={i}
@@ -92,7 +92,7 @@ export default function Regalo() {
         </div>
       )}
 
-      <div className="relative mt-2 h-72 w-60">
+      <div className="relative h-[36vh] max-h-72 aspect-[240/272]">
         {open && <div className="rays absolute -inset-28 -z-10" />}
         <div className="absolute inset-4 -z-10 rounded-full bg-[#ff5fa2]/30 blur-3xl" />
         {open &&
